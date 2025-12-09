@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maxtec Assessoria e Sistemas Ltda. - 27 Anos de Experiência</title>
+    <!-- Carrega o Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuração de fontes e cores personalizadas do Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'maxtec-primary': '#1d4ed8', // Azul Profissional (indigo-700)
+                        'maxtec-dark': '#0f172a',    // Dark Blue (slate-900)
+                        'maxtec-accent': '#f97316',  // Laranja moderno (orange-500)
+                        'whatsapp-green': '#25D366', // Cor oficial do WhatsApp
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Roboto', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Roboto:wght@700&display=swap');
+        
+        /* Efeito de fundo sutil para a seção escura */
+        .bg-dark-texture {
+            background-color: #0f172a;
+            background-image: radial-gradient(circle at 50% 50%, rgba(29, 78, 216, 0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        /* Efeito de destaque ao passar o mouse para cards de projeto */
+        .project-card-link {
+            display: block; /* Garante que o link ocupe todo o card */
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .card-hover-effect {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+        }
+        .card-hover-effect:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(29, 78, 216, 0.3), 0 10px 10px -5px rgba(29, 78, 216, 0.1);
+            border-color: #1d4ed8;
+        }
+        
+        /* Estilo do Botão Flutuante do WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 90; /* Acima da maioria dos elementos, mas abaixo do modal */
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease-in-out;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+    <!-- Navbar (CABEÇALHO) -->
+    <header class="sticky top-0 z-50 bg-white shadow-md">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div class="text-3xl font-extrabold font-display text-maxtec-dark tracking-tighter">
+                MAXTEC <span class="text-sm font-light text-maxtec-primary block leading-none">Assessoria e Sistemas Ltda.</span>
+            </div>
+            
+            <!-- Links do Menu (Desktop) -->
+            <div class="hidden md:flex space-x-8 text-gray-600 font-medium">
+                <a href="#inicio" class="hover:text-maxtec-primary transition duration-300">Início</a>
+                <a href="#experiencia" class="hover:text-maxtec-primary transition duration-300">Nossa Vantagem</a>
+                <a href="#projetos" class="hover:text-maxtec-primary transition duration-300">Especialidades</a>
+                <a href="#contato" class="hover:text-maxtec-primary transition duration-300">Contato</a>
+            </div>
+
+            <!-- Botão de Contato Desktop -->
+            <a href="#contato" class="hidden md:inline-flex px-4 py-2 text-sm font-semibold rounded-lg bg-maxtec-primary text-white hover:bg-indigo-700 transition duration-300 shadow-md">
+                Solicitar Orçamento
+            </a>
+
+            <!-- Botão do Menu Mobile (SVG Icon) -->
+            <button id="mobile-menu-button" class="md:hidden p-2 rounded-lg text-maxtec-dark hover:bg-gray-100 transition duration-300">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </nav>
+        
+        <!-- Menu Mobile (oculto por padrão) -->
+        <div id="mobile-menu" class="hidden md:hidden pb-4 px-4 border-t border-gray-200">
+            <a href="#inicio" class="block py-2 text-gray-700 hover:text-maxtec-primary transition duration-300 rounded-lg px-2">Início</a>
+            <a href="#experiencia" class="block py-2 text-gray-700 hover:text-maxtec-primary transition duration-300 rounded-lg px-2">Nossa Vantagem</a>
+            <a href="#projetos" class="block py-2 text-gray-700 hover:text-maxtec-primary transition duration-300 rounded-lg px-2">Especialidades</a>
+            <a href="#contato" class="block py-2 text-gray-700 hover:text-maxtec-primary transition duration-300 rounded-lg px-2">Contato</a>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- SEÇÃO HERO (INÍCIO) -->
+        <section id="inicio" class="bg-dark-texture text-white py-20 md:py-32 px-4">
+            <div class="max-w-7xl mx-auto text-center">
+                <p class="text-sm font-semibold text-maxtec-accent mb-4 uppercase tracking-widest">Desde 1998 | 27 Anos de Tradição</p>
+                <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold mb-6 leading-tight">
+                    Software Feito para <span class="text-maxtec-primary">o Seu Negócio.</span>
+                </h1>
+                <p class="text-xl text-gray-300 mb-10 max-w-4xl mx-auto">
+                    Na Maxtec, desenvolvemos soluções de gestão robustas e customizadas, garantindo que a tecnologia trabalhe exatamente a favor da sua empresa.
+                </p>
+                <a href="#contato" class="inline-flex items-center px-8 py-3 text-lg font-semibold rounded-lg bg-maxtec-accent text-white hover:bg-orange-600 transition duration-300 shadow-xl">
+                    Fale Conosco e Comece a Customizar
+                </a>
+            </div>
+        </section>
+        
+        <!-- SEÇÃO DE VANTAGENS / ATENDIMENTO PERSONALIZADO -->
+        <section id="experiencia" class="py-20 px-4 bg-white">
+            <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+                
+                <!-- Destaque Customização -->
+                <div class="space-y-6">
+                    <span class="text-xs font-bold uppercase tracking-widest text-maxtec-primary bg-indigo-100 px-3 py-1 rounded-full">DIFERENCIAL MAXTEC</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900">
+                        Desenvolvimento 100% Sob Medida.
+                    </h2>
+                    <p class="text-gray-600 text-lg">
+                        Diferente de sistemas de prateleira, nossos 27 anos de experiência nos ensinaram que cada empresa é única. **Nós desenvolvemos sistemas de acordo com a necessidade da sua empresa,** adaptando módulos, fluxos de trabalho e relatórios para otimizar *sua* operação.
+                    </p>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-center"><svg class="w-5 h-5 mr-2 text-maxtec-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Processos internos mapeados e otimizados.</li>
+                        <li class="flex items-center"><svg class="w-5 h-5 mr-2 text-maxtec-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Integração fluida com softwares existentes.</li>
+                        <li class="flex items-center"><svg class="w-5 h-5 mr-2 text-maxtec-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> Escalabilidade planejada para o futuro.</li>
+                    </ul>
+                </div>
+
+                <!-- Destaque Atendimento -->
+                <div class="p-8 bg-indigo-50 rounded-xl border-l-4 border-maxtec-primary shadow-lg">
+                    <div class="text-5xl text-maxtec-primary mb-4">
+                         <!-- Icone de Atendimento Personalizado -->
+                        <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-3m-6 3h-5v-3m6 0h-1m-4 0H7m-3 0v-3m0 0V8a2 2 0 012-2h4a2 2 0 012 2v2m-6 0h6m-3 0V8m-3 0V6a2 2 0 012-2h4a2 2 0 012 2v2"></path></svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 text-gray-900">Foco Humano: Atendimento Personalizado</h3>
+                    <p class="text-gray-700">
+                        Seu projeto não é apenas um número. O nosso **atendimento é personalizado para atender a sua empresa** de ponta a ponta. Nossa consultoria começa com a compreensão profunda dos seus desafios e se estende com suporte dedicado após a entrega.
+                    </p>
+                    <p class="mt-4 text-maxtec-primary font-semibold">
+                        Sua tranquilidade é nossa prioridade. Fale diretamente com quem desenvolve.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO DE PROJETOS ESPECÍFICOS -->
+        <section id="projetos" class="py-20 px-4 bg-gray-100">
+            <h2 class="text-4xl font-extrabold text-center mb-4 text-gray-900">Especialidades Comprovadas</h2>
+            <p class="text-xl text-center text-gray-600 mb-12 max-w-3xl mx-auto">
+                Confira alguns exemplos de sistemas de gestão de nicho onde nossa expertise de 27 anos faz a diferença.
+            </p>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-7xl mx-auto">
+                
+                <!-- Projeto 1: Convertedoras GNV -->
+                <a href="gnv_convertedora.html" target="_blank" class="project-card-link bg-white rounded-xl p-6 border border-gray-200 card-hover-effect">
+                    <div class="text-3xl text-maxtec-accent mb-4">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-maxtec-dark">Sistema de Gestão de Convertedoras GNV</h3>
+                    <p class="text-gray-600">
+                        Software completo para controle de estoque de kits, agendamento de serviços, emissão de laudos e integração fiscal para convertedoras de Gás Natural Veicular.
+                    </p>
+                    <div class="mt-4 text-sm font-semibold text-maxtec-primary flex items-center">
+                        Detalhes do Sistema &rarr;
+                    </div>
+                </a>
+
+                <!-- Projeto 2: Retestadoras GNV -->
+                <a href="gnv_retestadora.html" target="_blank" class="project-card-link bg-white rounded-xl p-6 border border-gray-200 card-hover-effect">
+                    <div class="text-3xl text-maxtec-accent mb-4">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2m-9 0V3h4v2m-4 0h4m-4 0H7m0 0v2"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-maxtec-dark">Sistema de Gestão de Retestadoras GNV</h3>
+                    <p class="text-gray-600">
+                        Solução especializada para controle rigoroso dos processos de reteste de cilindros, rastreabilidade, certificação INMETRO e gestão de capacidade produtiva.
+                    </p>
+                    <div class="mt-4 text-sm font-semibold text-maxtec-primary flex items-center">
+                        Detalhes do Sistema &rarr;
+                    </div>
+                </a>
+
+                <!-- Projeto 3: Frotas de Munk -->
+                <a href="frotas_munk.html" target="_blank" class="project-card-link bg-white rounded-xl p-6 border border-gray-200 card-hover-effect">
+                    <div class="text-3xl text-maxtec-accent mb-4">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0h6m-6 0H5m4 0h6m4-12h-2m-4 0v4m-3 0v4m0 0v-4m0 0h4m-4 0h4m-4 0v4m-3 0v4m0 0v-4m0 0h4m-4 0h4m-4 0v4m-3 0v4m0 0v-4"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-maxtec-dark">Sistema de Gestão de Frotas de Munk</h3>
+                    <p class="text-gray-600">
+                        Gestão de frota especializada em veículos tipo Munk, incluindo manutenção preventiva, rastreamento de uso, alocação de equipes e controle de documentação.
+                    </p>
+                    <div class="mt-4 text-sm font-semibold text-maxtec-primary flex items-center">
+                        Detalhes do Sistema &rarr;
+                    </div>
+                </a>
+
+            </div>
+        </section>
+
+        <!-- SEÇÃO DE CHAMADA PARA AÇÃO E CONTATO -->
+        <section id="contato" class="py-20 px-4 bg-maxtec-dark text-white">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-4xl font-extrabold mb-4">Pronto para ter o Sistema que Você Merece?</h2>
+                <p class="text-gray-300 text-lg mb-8">
+                    Não se contente com soluções genéricas. Entre em contato e vamos conversar sobre como nossos 27 anos de experiência podem ser aplicados na sua realidade.
+                </p>
+                
+                <div id="contact-form-message" class="hidden p-3 mb-4 rounded-lg bg-green-500 text-white font-semibold">
+                    Mensagem enviada com sucesso! Em breve entraremos em contato.
+                </div>
+
+                <form id="contact-form" class="space-y-6 max-w-md mx-auto">
+                    <input type="text" placeholder="Seu Nome e Sobrenome" required
+                           class="w-full p-4 rounded-lg bg-gray-800 border border-gray-700 focus:border-maxtec-primary focus:ring-1 focus:ring-maxtec-primary text-white transition duration-200"
+                           name="nome">
+                    <input type="email" placeholder="Email Corporativo" required
+                           class="w-full p-4 rounded-lg bg-gray-800 border border-gray-700 focus:border-maxtec-primary focus:ring-1 focus:ring-maxtec-primary text-white transition duration-200"
+                           name="email">
+                    <textarea placeholder="Descreva a necessidade da sua empresa e o tipo de sistema que você precisa." rows="4" required
+                              class="w-full p-4 rounded-lg bg-gray-800 border border-gray-700 focus:border-maxtec-primary focus:ring-1 focus:ring-maxtec-primary text-white transition duration-200"
+                              name="mensagem"></textarea>
+                    
+                    <button type="submit" class="w-full py-3 text-lg font-bold rounded-lg bg-maxtec-accent text-white hover:bg-orange-600 transition duration-300 shadow-xl">
+                        Enviar Pedido de Consultoria
+                    </button>
+                    
+                    <!-- NOVO BOTÃO WHATSAPP NA SEÇÃO CONTATO -->
+                    <a href="https://api.whatsapp.com/send?phone=5511999998888&text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20os%20sistemas%20de%20gest%C3%A3o%20Maxtec." target="_blank"
+                       class="w-full py-3 text-lg font-bold rounded-lg bg-whatsapp-green text-white hover:bg-green-600 transition duration-300 shadow-xl flex items-center justify-center space-x-2">
+                       <!-- Ícone do WhatsApp (SVG) -->
+                       <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.031 0C5.405 0 0 5.421 0 12.062c0 1.488.337 2.92.981 4.218L.048 24l8.263-2.185c1.233.67 2.613 1.026 4.119 1.026 6.626 0 12.031-5.421 12.031-12.063C24.461 5.421 19.056 0 12.031 0zm.014 2.871c5.292 0 9.613 4.341 9.613 9.613 0 1.76-.464 3.42-1.332 4.869L8.43 21.933l.233-.746c-.57-1.157-.866-2.383-.866-3.662C7.797 12.062 12.118 2.871 12.045 2.871zm-2.4 4.542c-.229.0-.466.075-.689.231-.47.332-.77.838-.909 1.417-.184.773.125 1.55.702 2.147l2.128 2.083c.277.274.58.462.887.584.542.22 1.15.22 1.692.001.306-.123.609-.311.886-.584l2.128-2.083c.577-.597.886-1.374.702-2.147-.139-.58-.439-1.085-.909-1.417-.223-.156-.46-.231-.689-.231-1.029.0-1.892.658-2.502 1.348l-.053.056-.056-.056c-.61-1.222-1.74-1.348-2.502-1.348z"/></svg>
+                       Fale com a Maxtec via WhatsApp
+                    </a>
+                </form>
+            </div>
+        </section>
+
+    </main>
+    
+    <!-- BOTÃO FLUTUANTE DO WHATSAPP (NOVO ELEMENTO) -->
+    <a href="https://api.whatsapp.com/send?phone=5511999998888&text=Ol%C3%A1%2C%20gostaria%20de%20saber%20mais%20sobre%20os%20sistemas%20de%20gest%C3%A3o%20Maxtec." 
+       target="_blank" 
+       class="whatsapp-float p-3 rounded-full bg-whatsapp-green text-white" 
+       aria-label="Fale Conosco pelo WhatsApp">
+        <!-- Ícone do WhatsApp (SVG) -->
+        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12.031 0C5.405 0 0 5.421 0 12.062c0 1.488.337 2.92.981 4.218L.048 24l8.263-2.185c1.233.67 2.613 1.026 4.119 1.026 6.626 0 12.031-5.421 12.031-12.063C24.461 5.421 19.056 0 12.031 0zm.014 2.871c5.292 0 9.613 4.341 9.613 9.613 0 1.76-.464 3.42-1.332 4.869L8.43 21.933l.233-.746c-.57-1.157-.866-2.383-.866-3.662C7.797 12.062 12.118 2.871 12.045 2.871zm-2.4 4.542c-.229.0-.466.075-.689.231-.47.332-.77.838-.909 1.417-.184.773.125 1.55.702 2.147l2.128 2.083c.277.274.58.462.887.584.542.22 1.15.22 1.692.001.306-.123.609-.311.886-.584l2.128-2.083c.577-.597.886-1.374.702-2.147-.139-.58-.439-1.085-.909-1.417-.223-.156-.46-.231-.689-.231-1.029.0-1.892.658-2.502 1.348l-.053.056-.056-.056c-.61-1.222-1.74-1.348-2.502-1.348z"/></svg>
+    </a>
+
+
+    <!-- FOOTER (RODAPÉ) -->
+    <footer class="py-8 border-t border-gray-200 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center md:flex md:justify-between md:items-center">
+            
+            <div class="mb-4 md:mb-0">
+                <div class="text-xl font-extrabold font-display text-maxtec-dark">
+                    MAXTEC <span class="text-sm font-light text-maxtec-primary">Assessoria e Sistemas Ltda.</span>
+                </div>
+                <p class="text-gray-500 text-sm mt-1">&copy; 2025 Maxtec. 27 Anos de experiência | Todos os direitos reservados.</p>
+            </div>
+
+            <div class="text-gray-600 space-x-4 text-sm">
+                <a href="#" class="hover:text-maxtec-primary transition duration-300">Política de Privacidade</a>
+                <span>|</span>
+                <span class="block md:inline-block mt-2 md:mt-0">
+                    <a href="mailto:contato@maxtec.com" class="hover:text-maxtec-primary transition duration-300">contato@maxtec.com</a>
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Lógica para alternar o menu mobile
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Oculta o menu móvel ao clicar em um link (para navegação suave)
+        document.querySelectorAll('#mobile-menu a').forEach(item => {
+            item.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+        
+        // Simulação de envio de formulário
+        const contactForm = document.getElementById('contact-form');
+        const contactFormMessage = document.getElementById('contact-form-message');
+
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Simula o envio
+            contactFormMessage.classList.remove('hidden');
+            // Remove o botão de WhatsApp (o link direto) para não resetar
+            const whatsappLink = contactForm.querySelector('a');
+            if (whatsappLink) {
+                whatsappLink.style.display = 'none'; 
+            }
+            contactForm.reset();
+
+
+            // Oculta a mensagem após 5 segundos
+            setTimeout(() => {
+                contactFormMessage.classList.add('hidden');
+                // Restaura o botão de WhatsApp se ele foi ocultado
+                if (whatsappLink) {
+                    whatsappLink.style.display = 'flex'; 
+                }
+            }, 5000);
+        });
+
+        // Rolagem suave para navegação
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

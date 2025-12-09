@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reteste de Cilindros GNV - Maxtec Sistemas</title>
+    <!-- Carrega o Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuração de fontes e cores personalizadas do Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'maxtec-primary': '#1d4ed8', // Azul Profissional (indigo-700)
+                        'maxtec-dark': '#0f172a',    // Dark Blue (slate-900)
+                        'maxtec-accent': '#f97316',  // Laranja moderno (orange-500)
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Roboto', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Roboto:wght@700&display=swap');
+        
+        /* Estilo para vídeos e embeds responsivos */
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            overflow: hidden;
+            border-radius: 0.75rem; /* rounded-xl */
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+        }
+        .video-container iframe,
+        .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Estilo para links de volta */
+        .back-link:hover .arrow {
+            transform: translateX(-4px);
+            color: #1d4ed8;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+
+    <!-- Navbar Simples -->
+    <header class="bg-white shadow-md">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-3xl font-extrabold font-display text-maxtec-dark tracking-tighter">
+                MAXTEC <span class="text-sm font-light text-maxtec-primary block leading-none">Assessoria e Sistemas Ltda.</span>
+            </a>
+            <a href="index.html#contato" class="px-4 py-2 text-sm font-semibold rounded-lg bg-maxtec-primary text-white hover:bg-indigo-700 transition duration-300 shadow-md">
+                Ir para Contato
+            </a>
+        </nav>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+
+        <!-- Link de Navegação de Volta (AGORA APONTA PARA A SEÇÃO #PROJETOS NA PÁGINA PRINCIPAL) -->
+        <a href="index.html#projetos" class="back-link inline-flex items-center text-maxtec-primary font-semibold mb-8 transition duration-300">
+            <span class="arrow mr-2 transition duration-300">&larr;</span> Voltar para Especialidades
+        </a>
+
+        <!-- TÍTULO PRINCIPAL E CONCEITO BÁSICO -->
+        <section class="mb-12">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-maxtec-dark mb-4 border-b-4 border-maxtec-accent/50 pb-2">
+                Entenda o Reteste de Cilindros GNV
+            </h1>
+            <p class="text-xl text-gray-600 mb-6">
+                O Reteste de Cilindros GNV (Gás Natural Veicular) é um procedimento de segurança obrigatório e fundamental, regido pelo INMETRO, para garantir que o cilindro de armazenamento de gás mantenha suas condições de integridade e resistência ao longo do tempo.
+            </p>
+            <p class="text-lg text-gray-700">
+                Apesar de serem projetados para alta durabilidade, os cilindros estão sujeitos a corrosão, danos por impacto e fadiga do material. O reteste avalia a capacidade estrutural do cilindro, geralmente a cada 5 anos, por meio de um teste hidrostático, prevenindo falhas que poderiam ter consequências graves.
+            </p>
+        </section>
+
+        <!-- CARDS DE IMAGENS (PLACEHOLDERS) - ADICIONADO CLASSE 'image-card' E 'cursor-pointer' -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-maxtec-dark mb-6">Etapas Visuais do Processo (Clique para Ampliar)</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                
+                <!-- Foto 1: Inspeção Visual -->
+                <div class="image-card bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200 cursor-pointer transition duration-200 hover:shadow-xl hover:border-maxtec-primary">
+                    <!-- Placeholder de Imagem -->
+                    <img src="https://placehold.co/800x600/1d4ed8/ffffff?text=Inspeção+Visual+Externa+e+Interna" alt="Inspeção visual do cilindro" class="w-full h-32 object-cover">
+                    <div class="p-3 text-center">
+                        <p class="caption text-sm font-semibold text-gray-800">1. Inspeção Visual Externa e Interna</p>
+                    </div>
+                </div>
+
+                <!-- Foto 2: Teste Hidrostático -->
+                <div class="image-card bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200 cursor-pointer transition duration-200 hover:shadow-xl hover:border-maxtec-primary">
+                    <!-- Placeholder de Imagem -->
+                    <img src="https://placehold.co/800x600/f97316/ffffff?text=Teste+Hidrostático" alt="Cilindro sendo submetido ao teste hidrostático" class="w-full h-32 object-cover">
+                    <div class="p-3 text-center">
+                        <p class="caption text-sm font-semibold text-gray-800">2. Teste Hidrostático (Avaliação de Expansão)</p>
+                    </div>
+                </div>
+
+                <!-- Foto 3: Secagem e Limpeza -->
+                <div class="image-card bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200 cursor-pointer transition duration-200 hover:shadow-xl hover:border-maxtec-primary">
+                    <!-- Placeholder de Imagem -->
+                    <img src="https://placehold.co/800x600/1d4ed8/ffffff?text=Secagem+Limpeza+e+Pintura" alt="Secagem e repintura do cilindro" class="w-full h-32 object-cover">
+                    <div class="p-3 text-center">
+                        <p class="caption text-sm font-semibold text-gray-800">3. Secagem, Limpeza e Pintura</p>
+                    </div>
+                </div>
+
+                <!-- Foto 4: Marcação e Certificação -->
+                <div class="image-card bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200 cursor-pointer transition duration-200 hover:shadow-xl hover:border-maxtec-primary">
+                    <!-- Placeholder de Imagem -->
+                    <img src="https://placehold.co/800x600/f97316/ffffff?text=Marcação+do+Selo+INMETRO" alt="Marcação do selo INMETRO no cilindro" class="w-full h-32 object-cover">
+                    <div class="p-3 text-center">
+                        <p class="caption text-sm font-semibold text-gray-800">4. Marcação do Novo Selo INMETRO</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO DO VÍDEO (PLACEHOLDER YOUTUBE) -->
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-maxtec-dark mb-6">Vídeo Explicativo: Como Funciona o Reteste</h2>
+            <div class="video-container">
+                <!-- Placeholder de vídeo do YouTube (Exemplo didático) -->
+                <!-- Substitua este iframe pelo embed real do seu vídeo -->
+                <iframe 
+                    width="560" 
+                    height="315" 
+                    src="https://www.youtube.com/embed/dQw4w9WgXcQ?controls=0" 
+                    title="YouTube video player placeholder" 
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+            <p class="mt-4 text-sm text-gray-500 text-center">
+                *O vídeo acima é um placeholder. Na produção, substitua pelo link do vídeo real que demonstra o processo de reteste.
+            </p>
+        </section>
+
+        <!-- CHAMADA PARA AÇÃO NO FINAL -->
+        <section class="p-8 bg-maxtec-primary rounded-xl text-white shadow-xl text-center">
+            <h3 class="text-2xl font-bold mb-3">Maximize a Eficiência da Sua Retestadora</h3>
+            <p class="mb-6 max-w-2xl mx-auto">
+                Nosso sistema de gestão de retestadoras elimina a papelada, garante a conformidade com o INMETRO e otimiza sua capacidade produtiva.
+            </p>
+            <a href="index.html#contato" class="inline-flex items-center px-8 py-3 text-lg font-semibold rounded-lg bg-maxtec-accent text-white hover:bg-orange-600 transition duration-300">
+                Conheça o Sistema Maxtec para Reteste
+            </a>
+        </section>
+
+    </main>
+
+    <!-- FOOTER SIMPLES -->
+    <footer class="py-6 border-t border-gray-200 bg-white text-center text-gray-500 text-sm">
+        Maxtec Assessoria e Sistemas Ltda. | Desenvolvendo software sob medida desde 1998.
+    </footer>
+
+    <!-- MODAL PARA AMPLIAÇÃO DE IMAGEM -->
+    <div id="image-modal" class="fixed inset-0 bg-black bg-opacity-90 z-[9999] hidden flex justify-center items-center p-4 transition duration-300 opacity-0">
+        <div class="relative max-w-5xl w-full mx-auto p-4 rounded-xl bg-gray-900 shadow-2xl transform scale-95 transition-all duration-300">
+            <!-- Botão de Fechar -->
+            <button id="modal-close-button" class="absolute top-2 right-2 text-white text-4xl font-light p-2 hover:text-maxtec-accent transition duration-300 leading-none" aria-label="Fechar">
+                &times;
+            </button>
+
+            <!-- Conteúdo da Imagem -->
+            <img id="modal-image" src="" alt="Imagem Ampliada" class="max-w-full max-h-[80vh] mx-auto rounded-lg object-contain">
+            
+            <!-- Legenda -->
+            <p id="modal-caption" class="text-center text-gray-300 mt-4 text-lg font-medium"></p>
+        </div>
+    </div>
+
+    <script>
+        // Lógica para o Modal (Ampliação de Imagem)
+        const modal = document.getElementById('image-modal');
+        const modalImage = document.getElementById('modal-image');
+        const modalCaption = document.getElementById('modal-caption');
+        const modalCloseButton = document.getElementById('modal-close-button');
+
+        // Função para abrir o modal com a imagem e legenda
+        function openModal(src, caption) {
+            // Usa uma versão maior do placeholder para a ampliação (altera o '800x600' na URL)
+            const hiResSrc = src.replace(/400x300/, '1000x800'); 
+            modalImage.src = hiResSrc; 
+            modalCaption.textContent = caption;
+            
+            // Exibe o modal com animação
+            modal.classList.remove('hidden', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('opacity-100');
+                document.querySelector('#image-modal > div').classList.remove('scale-95');
+                document.querySelector('#image-modal > div').classList.add('scale-100');
+            }, 10);
+            document.body.style.overflow = 'hidden'; // Evita rolagem da página principal
+        }
+
+        // Função para fechar o modal
+        function closeModal() {
+            // Inicia a animação de saída
+            modal.classList.remove('opacity-100');
+            document.querySelector('#image-modal > div').classList.remove('scale-100');
+            document.querySelector('#image-modal > div').classList.add('scale-95');
+            
+            // Espera a animação terminar antes de ocultar
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.body.style.overflow = 'auto'; // Restaura a rolagem da página
+            }, 300);
+        }
+
+        // Adiciona listener de clique para todas as imagens de placeholder
+        document.querySelectorAll('.image-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const img = card.querySelector('img');
+                const caption = card.querySelector('.caption').textContent;
+                openModal(img.src, caption);
+            });
+        });
+
+        // Listeners para fechar o modal
+        modalCloseButton.addEventListener('click', closeModal);
+
+        // Fechar modal ao clicar fora da imagem (no fundo)
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
